@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Video Site</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(270deg, #111, #222, #111);
+      background-size: 600% 600%;
+      animation: bgAnimation 15s ease infinite;
+      color: #fff;
+      overflow-y: scroll;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffb300;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffa000;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+      background: #000;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #ffb300;
+      margin-bottom: 10px;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 2px solid #ffb300;
+      outline: none;
+      font-size: 1em;
+      background: #1c1c1c;
+      color: #fff;
+      text-align: center;
+    }
+
+    .search-bar input::placeholder {
+      color: #aaa;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .video-card {
+      background: #1c1c1c;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+
+    .video-card:hover {
+      transform: scale(1.03);
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-info {
+      padding: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #ffb300;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffa000;
+    }
+
+    #noResults {
+      text-align: center;
+      font-size: 1.2em;
+      color: #ffb300;
+      display: none;
+      margin: 20px 0;
+    }
+
+    footer {
+      background: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 1.2em;
+      }
+
+      .search-bar input {
+        font-size: 0.9em;
+      }
+
+      .video-card video {
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">FunVideos</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search videos by title...">
+    </div>
+  </header>
+
+  <main>
+    <div id="noResults">No results found</div>
+    <div class="video-grid" id="videoGrid">
+      <!-- Example video cards -->
+      <div class="video-card" data-title="Minecraft letsplay"><video src="minecraft1.mp4" controls></video><div class="video-info"><h4>Funny Cats</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Cool Dance"><video src="sample2.mp4" controls></video><div class="video-info"><h4>Cool Dance</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Epic Skateboarding"><video src="sample3.mp4" controls></video><div class="video-info"><h4>Epic Skateboarding</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Gaming Highlights"><video src="sample4.mp4" controls></video><div class="video-info"><h4>Gaming Highlights</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Travel Vlog"><video src="sample5.mp4" controls></video><div class="video-info"><h4>Travel Vlog</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Comedy Show"><video src="sample6.mp4" controls></video><div class="video-info"><h4>Comedy Show</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Car Review"><video src="sample7.mp4" controls></video><div class="video-info"><h4>Car Review</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Cooking Masterclass"><video src="sample8.mp4" controls></video><div class="video-info"><h4>Cooking Masterclass</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Tech Unboxing"><video src="sample9.mp4" controls></video><div class="video-info"><h4>Tech Unboxing</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Music Video"><video src="sample10.mp4" controls></video><div class="video-info"><h4>Music Video</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Nature Documentary"><video src="sample11.mp4" controls></video><div class="video-info"><h4>Nature Documentary</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Sports Highlights"><video src="sample12.mp4" controls></video><div class="video-info"><h4>Sports Highlights</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Street Art"><video src="sample13.mp4" controls></video><div class="video-info"><h4>Street Art</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Science Experiments"><video src="sample14.mp4" controls></video><div class="video-info"><h4>Science Experiments</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Fashion Show"><video src="sample15.mp4" controls></video><div class="video-info"><h4>Fashion Show</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Live Concert"><video src="sample16.mp4" controls></video><div class="video-info"><h4>Live Concert</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Motivational Talk"><video src="sample17.mp4" controls></video><div class="video-info"><h4>Motivational Talk</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="Funny Dogs"><video src="sample18.mp4" controls></video><div class="video-info"><h4>Funny Dogs</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="DIY Crafts"><video src="sample19.mp4" controls></video><div class="video-info"><h4>DIY Crafts</h4><a href="#" class="btn">Watch</a></div></div>
+      <div class="video-card" data-title="History Documentary"><video src="sample20.mp4" controls></video><div class="video-info"><h4>History Documentary</h4><a href="#" class="btn">Watch</a></div></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 FunVideos. All rights reserved. By using this site, you agree to our terms and conditions.</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const videos = document.querySelectorAll(".video-card");
+    const noResults = document.getElementById("noResults");
+
+    function filterVideos() {
+      const input = searchInput.value.toLowerCase();
+      let found = false;
+
+      videos.forEach(video => {
+        const title = video.getAttribute("data-title").toLowerCase();
+        if (title.includes(input)) {
+          video.style.display = "block";
+          found = true;
+        } else {
+          video.style.display = "none";
+        }
+      });
+
+      noResults.style.display = found ? "none" : "block";
+    }
+
+    searchInput.addEventListener("input", filterVideos);
+  </script>
+</body>
+</html>
